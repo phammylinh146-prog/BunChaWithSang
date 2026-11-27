@@ -30,6 +30,8 @@
   --pink: #ff39e2;
   --pink-pale: #ffcaf4;
   --cyan: #6ed5ff;
+  --ember: #ffa04a;
+  --ember-glow: #ff6a13;
   --script: "Playwrite VN", "Segoe Script", cursive;
   --body: "Playpen Sans", "Comic Sans MS", "Trebuchet MS", sans-serif;
   --display: var(--body);
@@ -557,6 +559,85 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
 .edenred:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 .prices .edenred { justify-self: center; }
 @media (prefers-reduced-motion: reduce) { .edenred { transition: none; } }
+
+/* ---------- Bún chả story (Old Quarter roots, English / Vietnamese) ---------- */
+.story[data-lang="en"] [data-l="vi"], .story[data-lang="vi"] [data-l="en"] { display: none !important; }
+.story {
+  padding-block: clamp(64px, 9vw, 112px);
+  background: color-mix(in srgb, var(--uv) 14%, var(--night));
+  border-block: 1px solid var(--rule);
+}
+.story-head { text-align: center; display: grid; justify-items: center; gap: 6px; }
+.story-head h2 { color: var(--ink); max-width: 24ch; }
+.story-head .lang-switch { margin: 14px auto 0; }
+.story p { margin: 0; }
+.story-intro {
+  margin-top: clamp(36px, 5vw, 60px);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center;
+}
+@media (min-width: 860px) { .story-intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.story-text { display: grid; gap: 18px; min-width: 0; max-width: 60ch; }
+.story-lead { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.5; color: var(--ink); }
+.story-text p:not(.story-lead), .story-cols p, .anatomy-head p:not(.label) { color: var(--muted); line-height: 1.7; }
+.story-quote { margin: 0; padding: clamp(28px, 4vw, 44px); border-radius: 28px; background: color-mix(in srgb, var(--uv) 30%, var(--night)); outline: 1.5px solid color-mix(in srgb, var(--cyan) 45%, transparent); outline-offset: -12px; min-width: 0; }
+.story-quote blockquote { margin: 0; }
+.story-quote blockquote p { font-family: var(--script); font-weight: 400; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.7; color: var(--pink); text-shadow: 0 0 18px color-mix(in srgb, var(--pink) 40%, transparent); }
+.story-quote figcaption { margin-top: 16px; color: var(--pink-pale); font-size: 1.0625rem; line-height: 1.55; }
+.story h3 { margin: 0 0 16px; font-family: var(--script); font-weight: 400; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.6; color: var(--pink-pale); text-wrap: balance; }
+.story-old { margin-top: clamp(48px, 7vw, 80px); }
+.story-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 48px; }
+@media (min-width: 760px) { .story-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.anatomy { margin-top: clamp(48px, 7vw, 80px); }
+.anatomy-head { max-width: 60ch; }
+.anatomy-body { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+@media (min-width: 860px) { .anatomy-body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); } }
+.anatomy-photo { margin: 0; min-width: 0; }
+.anatomy-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan) 30%, transparent), 0 30px 100px -40px color-mix(in srgb, var(--cyan) 45%, transparent); }
+@media (min-width: 860px) { .anatomy-photo { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); } }
+.parts { margin: 0; display: grid; }
+.parts > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-top: 1px dotted color-mix(in srgb, var(--cyan) 40%, transparent); }
+.parts > div:last-child { border-bottom: 1px dotted color-mix(in srgb, var(--cyan) 40%, transparent); }
+@media (min-width: 560px) { .parts > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+.parts dt { font-weight: 600; color: var(--ink); }
+.parts dt i { display: block; font-style: normal; font-weight: 400; font-size: 0.875rem; color: var(--cyan); }
+.parts dd { margin: 0; color: var(--muted); line-height: 1.6; }
+.how-to { margin-top: clamp(28px, 4vw, 40px); padding: 20px 24px; border-left: 0; border-radius: 18px; background: color-mix(in srgb, var(--uv) 24%, var(--night)); max-width: 72ch; }
+.how-to p { color: var(--ink); line-height: 1.7; }
+
+/* ---------- Ingredient icons and Time Out quote ---------- */
+.part-icon {
+  width: 44px; height: 44px; overflow: visible;
+  fill: none; stroke: var(--ember); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  filter:
+    drop-shadow(0 0 1.5px var(--ember-glow))
+    drop-shadow(0 0 6px color-mix(in srgb, var(--ember-glow) 75%, transparent))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--ember-glow) 45%, transparent));
+}
+.parts > div { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.parts > div > .part-icon { grid-row: span 2; }
+@media (min-width: 560px) {
+  .parts > div { grid-template-columns: 44px 10rem minmax(0, 1fr); align-items: center; }
+  .parts > div > .part-icon { grid-row: auto; }
+}
+.press { margin-top: clamp(56px, 8vw, 96px); display: grid; justify-items: center; gap: 12px; text-align: center; }
+.press h3 { margin: 0; }
+.press-intro { color: var(--muted); max-width: 52ch; line-height: 1.6; }
+.press-quote {
+  margin: 14px 0 0; width: min(100%, 760px);
+  padding: clamp(32px, 5vw, 52px) clamp(24px, 4vw, 48px);
+  display: grid; justify-items: center; gap: 12px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--uv) 30%, var(--night));
+  outline: 1.5px solid color-mix(in srgb, var(--cyan) 45%, transparent); outline-offset: -12px;
+  box-shadow: 0 30px 90px -50px color-mix(in srgb, var(--pink) 70%, transparent);
+}
+.press-quote blockquote { margin: 0; }
+.press-quote blockquote p { font-family: var(--script); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.7; color: var(--pink); text-shadow: 0 0 18px color-mix(in srgb, var(--pink) 40%, transparent); text-wrap: balance; }
+.press-trans { color: var(--pink-pale); }
+.press-quote figcaption { color: var(--muted); font-size: 0.9375rem; }
+.press-link { color: var(--cyan); font-weight: 600; text-decoration: none; }
+.press-link:hover { text-decoration: underline; }
+@media (max-width: 480px) { .press-quote { outline-offset: -9px; border-radius: 22px; } }
 </style>
 </head>
 <body>
@@ -574,7 +655,7 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
   <div class="wrap hero-inner">
     <h1 class="logo"><img src="images/logo.webp" width="964" height="858" alt="Bún Chả with Sáng" lang="vi"></h1>
     <div class="hero-copy">
-      <p class="tagline" lang="vi"><q>Bún Chả with Sáng</q> là sự kết hợp giữa món bún chả Việt Nam và nghệ thuật ánh sáng Phần Lan.</p>
+      <p class="tagline" lang="vi"><q>Bún Chả with Sáng</q> là sự kết hợp giữa món bún chả phố cổ Hà Nội và nghệ thuật ánh sáng Helsinki.</p>
       <div class="hero-meta">
         <p class="credit">In collaboration with <b>Janne Parviainen</b></p>
         <p class="label">Dining with the lights</p>
@@ -952,6 +1033,109 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
     </div>
   </section>
 
+  <section class="story" id="bun-cha" data-lang="en">
+    <div class="wrap">
+      <header class="story-head">
+        <p class="label"><span data-l="en">Hanoi Old Quarter bún chả</span><span data-l="vi" lang="vi">Bún chả phố cổ Hà Nội</span></p>
+        <h2><span data-l="en">Old Quarter embers, Helsinki light</span><span data-l="vi" lang="vi">Than hồng phố cổ, ánh sáng Helsinki</span></h2>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="vi" aria-pressed="false" lang="vi">Tiếng Việt</button>
+        </div>
+      </header>
+
+      <div class="story-intro">
+        <div class="story-text">
+        <p class="story-lead" data-l="en"><span lang="vi">Bún Chả with Sáng</span> makes bún chả the way Hanoi’s Old Quarter does, grilled over charcoal, and serves it in the light of Helsinki artist Janne Parviainen.</p>
+        <p class="story-lead" data-l="vi" lang="vi">Bún Chả with Sáng làm bún chả theo lối phố cổ Hà Nội, nướng trên than, và dọn ra giữa ánh sáng của nghệ sĩ Helsinki Janne Parviainen.</p>
+        <p data-l="en">“Sáng” in our name is the Vietnamese word for light, as in <i lang="vi">ánh sáng</i>. In Hanoi, the first light of a bún chả meal is the red charcoal stove on the pavement, its smoke drifting to the end of the street. In Helsinki, winter gets dark by mid-afternoon. We keep that charcoal stove, and add Janne’s colours around the table.</p>
+        <p data-l="vi" lang="vi">"Sáng" trong tên quán là chữ "ánh sáng" trong tiếng Việt. Ở Hà Nội, thứ ánh sáng đầu tiên của bữa bún chả là lò than đỏ trên vỉa hè, khói chả bay ra tận đầu phố. Ở Helsinki, mùa đông trời tối từ giữa buổi chiều. Chúng tôi giữ lò than ấy, và thắp thêm màu của Janne quanh bàn ăn.</p>
+        </div>
+        <figure class="story-quote">
+          <blockquote>
+            <p data-l="en">“A Hanoi bún chả seller fans the charcoal until it just glows.”</p>
+            <p data-l="vi" lang="vi">“Người bán bún chả Hà Nội phe phẩy quạt cho than vừa hồng.”</p>
+          </blockquote>
+          <figcaption><span data-l="en">At <span lang="vi">Bún Chả with Sáng</span>, that glow goes together with Janne Parviainen’s light.</span><span data-l="vi" lang="vi">Ở Bún Chả with Sáng, ánh than ấy đi cùng ánh sáng của Janne Parviainen.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="story-old">
+        <h3><span data-l="en">The Old Quarter: where Hanoi bún chả made its name</span><span data-l="vi" lang="vi">Phố cổ: nơi bún chả Hà Nội thành danh</span></h3>
+        <div class="story-cols">
+        <p data-l="en">The bún chả that the Hanoi writers Thạch Lam and Vũ Bằng wrote about was street bún chả: sold on the pavement, grilled right in front of the customer, its smoke leading people into the alleys.</p>
+        <p data-l="vi" lang="vi">Bún chả mà Thạch Lam, Vũ Bằng từng viết là bún chả của phố: bán trên vỉa hè, nướng ngay trước mặt khách, mùi khói dẫn người ta vào ngõ.</p>
+        <p data-l="en"><span lang="vi">Bún Chả with Sáng</span> takes Old Quarter bún chả as its starting point: pork grilled over charcoal, a bowl of sweet-and-sour dipping sauce, noodles and herbs served on the side, and every piece picked up and dipped at the table.</p>
+        <p data-l="vi" lang="vi">Bún Chả with Sáng lấy bún chả phố cổ làm gốc: chả nướng than, bát nước chấm chua ngọt, bún và rau dọn riêng, khách gắp từng miếng rồi chấm.</p>
+        </div>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy-head">
+          <h3><span data-l="en">What goes into an Old Quarter bún chả</span><span data-l="vi" lang="vi">Một suất bún chả phố cổ gồm những gì</span></h3>
+        <p data-l="en">Old Quarter bún chả depends on three things: the right cut of pork, charcoal heat that is just enough, and a well-mixed dipping sauce.</p>
+        <p data-l="vi" lang="vi">Bún chả phố cổ ngon nhờ ba thứ: thịt chọn đúng, lửa than vừa đủ, và bát nước chấm pha khéo.</p>
+        </div>
+        <div class="anatomy-body">
+          <figure class="anatomy-photo"><img src="images/bun-cha.jpg" width="1400" height="791" alt="A bowl of bún chả in dipping sauce with pickled papaya and carrot, next to rice noodles, bean sprouts and fresh herbs" loading="lazy"></figure>
+          <dl class="parts">
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(-18 24 24)"><rect x="6" y="13" width="34" height="11" rx="3.5"/><path d="M6 17h34"/><path d="M14 13l-2.5 11M22 13l-2.5 11M30 13l-2.5 11"/></g><g transform="rotate(-18 24 24)"><rect x="10" y="28" width="32" height="10" rx="3.5"/><path d="M10 31.8h32"/><path d="M18 28l-2.2 10M26 28l-2.2 10M34 28l-2.2 10"/></g></svg>
+            <dt><span data-l="en">Sliced pork <i lang="vi">chả miếng</i></span><span data-l="vi" lang="vi">Chả miếng</span></dt>
+            <dd><span data-l="en">Pork belly or pork shoulder, with lean, fat and skin, sliced thin; marinated in shallots, fish sauce and caramel sauce (nước hàng).</span><span data-l="vi" lang="vi">Thịt ba chỉ hoặc thịt nách, có nạc, mỡ, bì, thái mỏng; ướp hành khô, nước mắm, nước hàng</span></dd>
+          </div>
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="20" rx="16" ry="8.5"/><path d="M8 20v5.5c0 4.7 7.2 8.5 16 8.5s16-3.8 16-8.5V20"/><path d="M15 15.5l7 8M21.5 13l9 9.5M29.5 13.2l5.5 6"/><circle cx="16" cy="22.5" r=".7"/><circle cx="33" cy="22.8" r=".7"/></svg>
+            <dt><span data-l="en">Pork patties <i lang="vi">chả băm</i></span><span data-l="vi" lang="vi">Chả băm</span></dt>
+            <dd><span data-l="en">Minced pork rolled into balls, then pressed flat.</span><span data-l="vi" lang="vi">Thịt băm nặn viên rồi ấn dẹt</span></dd>
+          </div>
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5.5c1.6 4.6 7.6 7.4 7.6 14.2a7.6 7.6 0 0 1-15.2 0c0-3.1 1.5-5.3 3-6.8.1 2.9 1.6 4.4 3 4.6-.4-4.6-.9-8.6 1.6-12z"/><path d="M7 31h34l-3.5 9.5a2 2 0 0 1-1.9 1.3H12.4a2 2 0 0 1-1.9-1.3z"/><path d="M13 31c0-2.4 1.8-3.6 3.5-3.6S20 28.6 20 31M20 31c0-2.6 2-3.9 4-3.9s4 1.3 4 3.9M28 31c0-2.4 1.8-3.6 3.5-3.6S35 28.6 35 31"/></svg>
+            <dt><span data-l="en">Fire <i lang="vi">lửa</i></span><span data-l="vi" lang="vi">Lửa</span></dt>
+            <dd><span data-l="en">Charcoal, fanned until it just glows. If the coals get too red, the fat runs out and the pork burns on the outside before the inside is cooked.</span><span data-l="vi" lang="vi">Than hoa, quạt cho than vừa hồng; than đỏ quá thì mỡ chảy hết, chả cháy ngoài mà trong chưa chín</span></dd>
+          </div>
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 22h36c0 9-8 16-18 16S6 31 6 22z"/><path d="M18 42h12"/><path d="M10 26.5c3.5 1.6 7.5 1.6 11 0s7.5-1.6 11 0 4.5 1.4 6 .8"/><circle cx="17" cy="31" r="1.6"/><circle cx="27" cy="32.5" r="1.6"/><path d="M19 7c-1.6 1.8 1.6 3.2 0 5.2s1.6 3.4 0 5.2M27 7c-1.6 1.8 1.6 3.2 0 5.2s1.6 3.4 0 5.2"/></svg>
+            <dt><span data-l="en">Dipping sauce <i lang="vi">nước chấm</i></span><span data-l="vi" lang="vi">Nước chấm</span></dt>
+            <dd><span data-l="en">Fish sauce that isn’t too salty, a little vinegar, a little sugar, pepper, garlic and chilli. Served warm in the cold months.</span><span data-l="vi" lang="vi">Nước mắm không mặn, giấm vừa phải, chút đường, tiêu, tỏi, ớt; mùa rét thì hâm nóng</span></dd>
+          </div>
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17.0 11.3A5.6 5.6 0 0 1 25.7 17.7A5.6 5.6 0 0 1 22.4 27.9A5.6 5.6 0 0 1 11.6 27.9A5.6 5.6 0 0 1 8.3 17.7A5.6 5.6 0 0 1 17.0 11.3z"/><circle cx="17" cy="20.5" r="3.2"/><path d="M26 35.5c5-2.4 9.6-5.8 14.6-10.4M27.6 41c5-2.2 9.4-5.2 13.6-9M33 44c3.2-1.4 6-3.2 8.6-5.6"/></svg>
+            <dt><span data-l="en">Pickles <i lang="vi">đồ chua</i></span><span data-l="vi" lang="vi">Đồ chua</span></dt>
+            <dd><span data-l="en">Green papaya and carrot, sliced thin and dropped into the dipping sauce.</span><span data-l="vi" lang="vi">Đu đủ xanh, cà rốt thái mỏng, thả vào bát nước chấm</span></dd>
+          </div>
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 4l13 17M19.5 3l11 17"/><path d="M23 18c-2.2 3.4 1.6 6.6-.4 10.2M27 17.6c-2 3.6 1.8 6.6-.2 10.4M31 18.4c-1.6 3.4 1.4 6.4-.4 9.8"/><path d="M7 41c0-7.2 7.6-12.4 17-12.4S41 33.8 41 41z"/><path d="M12 36.5c3-2 6-2 9 0s6 2 9 0 5-2 7-.5M13 40c3-1.5 6-1.5 9 0s6 1.5 9 0"/></svg>
+            <dt><span data-l="en">Noodles <i lang="vi">bún</i></span><span data-l="vi" lang="vi">Bún</span></dt>
+            <dd><span data-l="en">Fresh thin rice noodles, served on the side.</span><span data-l="vi" lang="vi">Bún tươi sợi nhỏ, dọn riêng</span></dd>
+          </div>
+          <div>
+            <svg class="part-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43V9"/><path d="M24 34c-7 .5-12-3-13.5-9 6.4-.6 11.6 2.4 13.5 9zM24 34c7 .5 12-3 13.5-9-6.4-.6-11.6 2.4-13.5 9z"/><path d="M24 22.5c-5.2.3-8.8-2.3-9.8-6.8 4.8-.4 8.6 1.8 9.8 6.8zM24 22.5c5.2.3 8.8-2.3 9.8-6.8-4.8-.4-8.6 1.8-9.8 6.8z"/><path d="M24 12.5c-1.8-2.6-1.6-5.4.2-7.8 1.8 2.4 1.8 5.2-.2 7.8z"/><path d="M15 27.4l6 2.6M33 27.4l-6 2.6M18 18l4 2.4M30 18l-4 2.4"/></svg>
+            <dt><span data-l="en">Herbs <i lang="vi">rau</i></span><span data-l="vi" lang="vi">Rau</span></dt>
+            <dd><span data-l="en">Raw greens, lettuce and herbs. Older Hanoians favoured húng Láng, the mint from Láng village.</span><span data-l="vi" lang="vi">Rau sống, xà lách, rau thơm; người Hà Nội xưa chuộng húng Láng</span></dd>
+          </div>
+          </dl>
+        </div>
+        <div class="how-to">
+        <p data-l="en">When the pork is just done, it goes straight from the grill into the bowl of dipping sauce, so the sauce takes on the smell of charcoal smoke. The proper way to eat it: a little noodle, a piece of pork, a few herbs, dip, then eat. Don’t tip all the noodles into the bowl at once.</p>
+        <p data-l="vi" lang="vi">Khi chả vừa chín được gỡ thẳng từ vỉ vào bát nước chấm, nên bát nước có mùi khói than. Cách ăn đúng kiểu: một ít bún, một miếng chả, vài lá rau, chấm rồi ăn, không đổ cả bún vào bát một lúc.</p>
+        </div>
+      </div>
+      <div class="press">
+        <h3><span data-l="en">Time Out Helsinki on <span lang="vi">Bún Chả with Sáng</span></span><span data-l="vi" lang="vi">Time Out Helsinki viết về Bún Chả with Sáng</span></h3>
+        <p class="press-intro" data-l="en">On 18 November 2026, Antti Helin wrote about <span lang="vi">Bún Chả with Sáng</span> in Time Out Helsinki, and he praised the chả outright.</p>
+        <p class="press-intro" data-l="vi" lang="vi">Ngày 18/11/2026, Antti Helin viết về Bún Chả with Sáng trên Time Out Helsinki, và ông khen thẳng món chả.</p>
+        <figure class="press-quote">
+          <blockquote lang="fi" cite="https://www.timeout.com/fi/helsinki/uutiset/helsinki-bun-cha-111826"><p>“Kyseessä saattavat hyvinkin olla Helsingin parhaat lihapullat.”</p></blockquote>
+          <p class="press-trans" data-l="en">(These may well be the best meatballs in Helsinki.)</p>
+          <p class="press-trans" data-l="vi" lang="vi">(Rất có thể đây là những viên chả ngon nhất Helsinki.)</p>
+          <figcaption>— Antti Helin, Time Out Helsinki, <span data-l="en">18 November 2026</span><span data-l="vi" lang="vi">18/11/2026</span></figcaption>
+          <a class="press-link" href="https://www.timeout.com/fi/helsinki/uutiset/helsinki-bun-cha-111826" target="_blank" rel="noopener"><span data-l="en">Read the article, in Finnish</span><span data-l="vi" lang="vi">Đọc bài viết (tiếng Phần Lan)</span> ↗</a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="elements" id="experience">
     <div class="wrap">
       <h2>Four elements. <span>One experience.</span></h2>
@@ -1114,6 +1298,27 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
       var l = b.getAttribute('data-lang');
       show(l);
       try { localStorage.setItem('menuLang', l); } catch (e) {}
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var sec = document.getElementById('bun-cha');
+  if (!sec) return;
+  var btns = sec.querySelectorAll('.lang-switch button');
+  function show(l) {
+    sec.setAttribute('data-lang', l);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('storyLang'); } catch (e) {}
+  show(saved === 'vi' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      show(l);
+      try { localStorage.setItem('storyLang', l); } catch (e) {}
     });
   });
 })();
