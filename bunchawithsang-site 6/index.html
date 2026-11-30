@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&family=Playpen+Sans:wght@300..700&display=swap">
 <style>
-/* Layout: a night walk down one street. The round badge logo among its blue leaves, the two food photos, the menus as badge-like cards, the four elements, then the opening-hours card. Colours sampled from the badge logo; handwritten type like the printed menus. Single dark look by choice. */
+/* Layout: a night walk down one street. The round badge logo among its blue leaves, the two food photos, the menus as badge-like cards, then the opening-hours card. Colours sampled from the badge logo; handwritten type like the printed menus. Single dark look by choice. */
 :root {
   --night: #0e0f27;
   --night-2: #161a4d;
@@ -647,6 +647,38 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
 .press-link { color: var(--cyan); font-weight: 600; text-decoration: none; }
 .press-link:hover { text-decoration: underline; }
 @media (max-width: 480px) { .press-quote { outline-offset: -9px; border-radius: 22px; } }
+
+/* ---------- In the news ---------- */
+.news { margin-top: clamp(32px, 5vw, 48px); width: min(100%, 760px); display: grid; justify-items: center; gap: 14px; }
+.news-list { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; text-align: left; }
+@media (min-width: 680px) { .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.news-list li { min-width: 0; }
+.news-card {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+  background: color-mix(in srgb, var(--uv) 18%, var(--night));
+  color: var(--ink); text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.news-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.news-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.news-outlet { color: var(--cyan); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding-right: 24px; }
+.news-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
+.news-trans { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.news-meta { margin-top: auto; padding-top: 6px; color: var(--muted); font-size: 0.8125rem; }
+.news-go { position: absolute; top: 16px; right: 18px; color: var(--cyan); }
+@media (prefers-reduced-motion: reduce) { .news-card { transition: none; } }
+
+/* ---------- 3-course offer ---------- */
+.mi-lg { width: 34px; height: 34px; }
+.offer-line { font-size: 1.125rem; font-weight: 600; color: var(--pink-pale); }
+@media (max-width: 819px) {
+  .carte-fd .carte-col { display: contents; }
+  .carte-fd .course-dessert { order: 2; }
+}
 </style>
 </head>
 <body>
@@ -729,29 +761,19 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
           </div>
         </article>
         <article class="menu-card">
-          <h3>Fine Dining</h3>
+          <h3><span data-l="en">3-Course Menu</span><span data-l="fi" lang="fi">3 ruokalajin menu</span></h3>
           <svg class="divider" viewBox="0 0 220 22" aria-hidden="true"><path d="M6 13c46-5 104-6 166-3"/><path d="M172 10c5-8 17-11 26-7c-5 9-17 12-26 7z"/><path d="M174 10c8-2 15-4 22-6"/><path d="M180 11c3 5 11 8 19 6c-4-6-12-8-19-6z"/></svg>
-          <p class="label">3-course menu</p>
+          <p class="label"><span data-l="en">+ 1 drink of your choice</span><span data-l="fi" lang="fi">+ 1 juoma valintasi mukaan</span></p>
           <div class="course">
-            <p class="course-name">Starter</p>
-            <p class="dish">Crispy Chicken Wonton</p>
-            <p class="or">or</p>
-            <p class="dish">Summer Rolls <span class="desc-inline">(smoked salmon / tofu)</span></p>
+            <p class="dish"><svg class="mi mi-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.6"/><path d="M3 4v4.5a1.5 1.5 0 0 0 3 0V4M4.5 9.5V20"/><path d="M21 4c-1.8 1-2.6 3.2-2.6 6.5h2.6V20"/></svg></p>
+            <p class="dish"><span data-l="en">Pick what you like:</span><span data-l="fi" lang="fi">Valitse mieleisesi:</span></p>
+            <p class="offer-line"><span data-l="en">1 Starter + 1 Main Course + 1 Dessert</span><span data-l="fi" lang="fi">1 alkupala + 1 pääruoka + 1 jälkiruoka</span></p>
+            <p class="or">+</p>
+            <p class="dish"><svg class="mi mi-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h14l-7 8z"/><path d="M11 13v7M7.5 20.5h7"/><circle cx="18.5" cy="4.5" r="2"/></svg></p>
+            <p class="offer-line"><span data-l="en">1 drink from the Drinks Menu :D</span><span data-l="fi" lang="fi">1 juoma juomalistalta :D</span></p>
           </div>
-          <div class="course">
-            <p class="course-name">Main course</p>
-            <p class="dish" lang="vi">Bún Chả</p>
-            <p class="or">or</p>
-            <p class="dish"><span lang="vi">Bún Chả</span> Mushroom (V)</p>
-          </div>
-          <div class="course">
-            <p class="course-name">Dessert</p>
-            <p class="dish">Gelato of the day</p>
-          </div>
-          <p class="extras"><span><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h14l-7 8z"/><path d="M11 13v7M7.5 20.5h7"/><circle cx="18.5" cy="4.5" r="2"/></svg>+ 1 Margarita 0%</span></p>
           <div class="prices">
-            <div class="price"><span class="oval">50€</span><span class="price-note">10% discount opening week<br>10.11 – 20.11</span></div>
-            <div class="price"><span class="oval">25€</span><span class="price-note price-main" lang="vi">Bún Chả only</span></div>
+            <div class="price"><span class="oval">€50</span></div>
             <p class="tag">#bunchawithsang</p>
           </div>
         </article>
@@ -759,15 +781,15 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
           <h3>Fine Dining</h3>
           <svg class="divider" viewBox="0 0 220 22" aria-hidden="true"><path d="M6 13c46-5 104-6 166-3"/><path d="M172 10c5-8 17-11 26-7c-5 9-17 12-26 7z"/><path d="M174 10c8-2 15-4 22-6"/><path d="M180 11c3 5 11 8 19 6c-4-6-12-8-19-6z"/></svg>
           <p class="label">À la carte</p>
-          <div class="carte">
+          <div class="carte carte-fd">
             <div class="carte-col">
               <div class="course">
                 <p class="course-name"><span data-l="en">Starter</span><span data-l="fi" lang="fi">Alkupalat</span></p>
                 <div class="items">
               <div class="item">
                 <p class="item-row"><span class="dish"><span data-l="en">1. Summer Rolls</span><span data-l="fi" lang="fi">1. Kesärullat</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€12</span></p>
-                <p class="desc" data-l="en">Dill smoked salmon / Thai basil smoked tofu × 2 pcs.<br>Fresh herbs – mint, coriander, basil, dill, with dip of your choice: vegan peanut sauce, vegan/non vegan fish sauce.</p>
-                <p class="desc" data-l="fi" lang="fi">Tillisavulohi / thaibasilikalla maustettu savutofu × 2 kpl.<br>Tuoreet yrtit – minttu, korianteri, basilika, tilli, valitsemasi kastike: vegaaninen maapähkinäkastike tai vegaaninen / ei-vegaaninen kalakastike.</p>
+                <p class="desc" data-l="en">Dill smoked salmon / Thai basil smoked tofu × 2 pcs.<br>Fresh herbs – mint, coriander, basil, dill, with dip of your choice: vegan coconut sauce or traditional Vietnamese fish sauce.</p>
+                <p class="desc" data-l="fi" lang="fi">Tillisavulohi / thaibasilikalla maustettu savutofu × 2 kpl.<br>Tuoreet yrtit – minttu, korianteri, basilika, tilli, valitsemasi kastike: vegaaninen kookoskastike tai perinteinen vietnamilainen kalakastike.</p>
               </div>
               <div class="item">
                 <p class="item-row"><span class="dish"><span data-l="en">2. Crispy Wonton Chicken</span><span data-l="fi" lang="fi">2. Rapeat wontonit kanalla</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€12</span></p>
@@ -775,61 +797,64 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
                 <p class="desc" data-l="fi" lang="fi">5 kpl, talon makea-hapan chilikastike.</p>
               </div>
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">3. Vegan Kimchi</span><span data-l="fi" lang="fi">3. Vegaaninen kimchi</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€8</span></p>
-              </div>
-              <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">4. Gochujang Fried Chicken Wings</span><span data-l="fi" lang="fi">4. Gochujang-kanansiivet</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€12</span></p>
-                <p class="desc" data-l="en">Fried chicken wings 4 pcs with housemade sweet &amp; savoury gochujang sauce.</p>
-                <p class="desc" data-l="fi" lang="fi">4 kpl, rapeat siivet talon makeassa ja suolaisessa gochujang-kastikkeessa.</p>
+                <p class="item-row"><span class="dish"><span data-l="en">3. Charcoal Gochujang Fried Chicken Wings</span><span data-l="fi" lang="fi">3. Hiiligrillatut gochujang-kanansiivet</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€12</span></p>
+                <p class="desc" data-l="en">Charcoal-fried chicken wings, 5 pcs, with homemade sweet &amp; savoury gochujang sauce.</p>
+                <p class="desc" data-l="fi" lang="fi">5 kpl, makea-suolainen gochujang-kastike.</p>
               </div>
                 </div>
               </div>
-              <div class="course">
-                <p class="course-name"><span data-l="en">Main course</span><span data-l="fi" lang="fi">Pääruoat</span></p>
+              <div class="course course-dessert">
+                <p class="course-name"><span data-l="en">Dessert</span><span data-l="fi" lang="fi">Jälkiruoat</span></p>
                 <div class="items">
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en"><span lang="vi">Bún Chả</span> – Pork Classic / Mushrooms / Tofu Set</span><span data-l="fi" lang="fi"><span lang="vi">Bún Chả</span> – possu klassinen / sienet / tofu -setti</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€25</span></p>
-                <p class="desc" data-l="en">Mix exotic herbs &amp; salad, bean sprouts, rice noodle, sweet &amp; sour fish/non fish sauce.</p>
-                <p class="desc" data-l="fi" lang="fi">Tuoreita yrttejä ja salaattia, pavunversoja, riisinuudeleita sekä makea-hapan kalakastike tai vegaaninen kastike.</p>
+                <p class="item-row"><span class="dish"><span data-l="en">Gelato of the Day</span><span data-l="fi" lang="fi">Päivän gelato</span></span><span class="lead" aria-hidden="true"></span><span class="item-price"><span data-l="en">1 scoop €5<br>2 scoops €9</span><span data-l="fi" lang="fi">1 pallo €5<br>2 palloa €9</span></span></p>
+                <p class="desc" data-l="en">e.g. chocolate / vanilla / matcha / strawberry / banana bread / mango.</p>
+                <p class="desc" data-l="fi" lang="fi">es. suklaa / vanilja / matcha / mansikka / banaanileipä / mango.</p>
               </div>
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">Grill Pork Cutlet with Rice Set</span><span data-l="fi" lang="fi">Grillattu porsaanleike riisisetillä</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€25</span></p>
-                <p class="desc" data-l="en">Grilled pork cutlet with steamed rice, sunny-side-up egg, pickled daikon &amp; carrot, scallion oil and sweet &amp; sour fish sauce.</p>
-                <p class="desc" data-l="fi" lang="fi">Grillattu porsaanleike, höyrytetty riisi, paistettu kananmuna, suolakurkku (daikon) ja porkkana, sipuliöljy sekä makea-hapan kalakastike.</p>
+                <p class="item-row"><span class="dish"><span data-l="en">Soufflé Pancakes</span><span data-l="fi" lang="fi">Soufflé-pannukakut</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€10</span></p>
+              </div>
+              <div class="item">
+                <p class="item-row"><span class="dish"><span data-l="en">Vegan Gelato – Mango Coconut</span><span data-l="fi" lang="fi">Vegaaninen gelato – mango-kookos</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€5</span></p>
+                <p class="desc" data-l="en">Vegan gelato – mango &amp; coconut.</p>
+                <p class="desc" data-l="fi" lang="fi">Vegaaninen gelato – mango &amp; kookos.</p>
               </div>
                 </div>
               </div>
             </div>
             <div class="carte-col">
               <div class="course">
-                <p class="course-name"><span data-l="en">Dessert</span><span data-l="fi" lang="fi">Jälkiruoat</span></p>
+                <p class="course-name"><span data-l="en">Main course</span><span data-l="fi" lang="fi">Pääruoat</span></p>
                 <div class="items">
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">Gelato of the Day</span><span data-l="fi" lang="fi">Päivän gelato</span></span><span class="lead" aria-hidden="true"></span><span class="item-price"><span data-l="en">1 scoop €5<br>2 scoops €9</span><span data-l="fi" lang="fi">1 pallo €5<br>2 palloa €9</span></span></p>
-                <p class="desc" data-l="en">or chocolate / vanilla / matcha / strawberry / banana bread / mango.</p>
-                <p class="desc" data-l="fi" lang="fi">tai suklaa / vanilja / matcha / mansikka / banaanileipä / mango.</p>
+                <p class="item-row"><span class="dish"><span data-l="en"><span lang="vi">Bún Chả</span> – Pork Classic / Mushrooms / Tofu Set</span><span data-l="fi" lang="fi"><span lang="vi">Bún Chả</span> – porsas klassinen / sienet / tofu -setti</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€25</span></p>
+                <p class="desc" data-l="en">Mix exotic herbs &amp; salad, bean sprouts, rice noodle, sweet &amp; sour fish/non fish sauce.</p>
+                <p class="desc" data-l="fi" lang="fi">Tuoreita yrttejä ja salaattia, pavunversoja, riisinuudeleita sekä makea-hapan kalakastike tai vegaaninen kastike.</p>
               </div>
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">Soufflé Pancakes</span><span data-l="fi" lang="fi">Soufflé-pannukakut</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€10</span></p>
-                <p class="desc" data-l="en">Biscoff / chocolate / matcha / UBE / berries / banana or mango salted caramel.</p>
-                <p class="desc" data-l="fi" lang="fi">Biscoff / suklaa / matcha / UBE / marjat / banaani tai mango-suolakinuski.</p>
-              </div>
-                </div>
-              </div>
-              <div class="course">
-                <p class="course-name"><span data-l="en">Drinks</span><span data-l="fi" lang="fi">Juomat</span></p>
-                <div class="items">
-              <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">Creamy Strawberry Margarita 0%</span><span data-l="fi" lang="fi">Kermainen mansikkamargarita 0%</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€12</span></p>
+                <p class="item-row"><span class="dish"><span data-l="en"><span lang="vi">Chả Cá</span>, Salmon</span><span data-l="fi" lang="fi"><span lang="vi">Chả Cá</span>, lohi</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€28</span></p>
+                <p class="desc" data-l="en">Hanoi-style charcoal-grilled salmon marinated in galangal, turmeric and fish sauce, fried with spring onion &amp; dill. Served with rice noodles &amp; sweet &amp; sour fish sauce.</p>
+                <p class="desc" data-l="fi" lang="fi">Hanoilainen hiiligrillattu lohi, marinoitu galangalilla, kurkumalla ja kalakastikkeella, paistettu kevätsipulin ja tillin kera, tarjoillaan riisinuudelien ja makea-hapan kalakastikkeen kanssa.</p>
               </div>
               <div class="item">
-                <p class="item-row"><span class="dish">London Dry Gin Tonic 0%</span><span class="lead" aria-hidden="true"></span><span class="item-price">€12</span></p>
+                <p class="item-row"><span class="dish"><span data-l="en">Charcoal Grilled Chicken with Rice Set</span><span data-l="fi" lang="fi">Hiiligrillattu marinoitu kana riisisetillä</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€25</span></p>
+                <p class="desc" data-l="en">Charcoal-grilled marinated chicken with steamed rice, sunny-side-up egg, pickled daikon &amp; carrot, salad and sweet &amp; sour fish sauce.</p>
+                <p class="desc" data-l="fi" lang="fi">Grillattu kana, höyrytetty riisi, paistettu kananmuna, marinoitu daikon ja porkkana, salaatti sekä makea-hapan kalakastike.</p>
               </div>
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">Sparkling 0% <span class="desc-inline">(25cl)</span></span><span data-l="fi" lang="fi">Kuohuviini 0% <span class="desc-inline">(25 cl)</span></span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€8</span></p>
+                <p class="item-row"><span class="dish"><span data-l="en">Charcoal Grilled Lemongrass Marinated Pork Cutlet Steak with Rice &amp; Sunny Side Up Egg</span><span data-l="fi" lang="fi">Sitruunaruoho-porsaanleikepihvi, riisi &amp; paistettu kananmuna</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€25</span></p>
+                <p class="desc" data-l="en">Charcoal-grilled pork cutlet steak marinated with lemongrass, served with steamed rice &amp; sunny-side-up egg.</p>
+                <p class="desc" data-l="fi" lang="fi">Hiiligrillattu sitruunaruoholla marinoitu porsaanleikepihvi, tarjoillaan riisin ja paistetun kananmunan kanssa.</p>
               </div>
               <div class="item">
-                <p class="item-row"><span class="dish"><span data-l="en">Chardonnay 0% <span class="desc-inline">(25cl)</span></span><span data-l="fi" lang="fi">Chardonnay 0% <span class="desc-inline">(25 cl)</span></span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€7</span></p>
+                <p class="item-row"><span class="dish"><span data-l="en">Chicken Burger + Fries</span><span data-l="fi" lang="fi">Kanaburgeri + ranskalaiset</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€17</span></p>
+                <p class="desc" data-l="en">Chicken burger with house mayo, lettuce, tomato, pickled onion &amp; cheese, served with crispy fries.</p>
+                <p class="desc" data-l="fi" lang="fi">Talon majoneesi, salaatti, tomaatti, marinoitu sipuli ja juusto, tarjoillaan rapeiden ranskalaisten kanssa.</p>
+              </div>
+              <div class="item">
+                <p class="item-row"><span class="dish"><span data-l="en">Vegan Burger + Fries</span><span data-l="fi" lang="fi">Vegaaninen burgeri (tofu) + ranskalaiset</span></span><span class="lead" aria-hidden="true"></span><span class="item-price">€17</span></p>
+                <p class="desc" data-l="en">Tofu burger with house mayo, lettuce, tomato, pickled onion, served with crispy fries.</p>
+                <p class="desc" data-l="fi" lang="fi">Talon majoneesi, salaatti, tomaatti, marinoitu sipuli, tarjoillaan rapeiden ranskalaisten kanssa.</p>
               </div>
                 </div>
               </div>
@@ -1139,58 +1164,27 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
           <p class="press-trans" data-l="en">(These may well be the best meatballs in Helsinki.)</p>
           <p class="press-trans" data-l="vi" lang="vi">(Rất có thể đây là những viên chả ngon nhất Helsinki.)</p>
           <figcaption>— Antti Helin, Time Out Helsinki, <span data-l="en">18 November 2026</span><span data-l="vi" lang="vi">18/11/2026</span></figcaption>
-          <a class="press-link" href="https://www.timeout.com/fi/helsinki/uutiset/helsinki-bun-cha-111826" target="_blank" rel="noopener"><span data-l="en">Read the article, in Finnish</span><span data-l="vi" lang="vi">Đọc bài viết (tiếng Phần Lan)</span> ↗</a>
         </figure>
+        <div class="news">
+          <p class="label"><span data-l="en">In the news</span><span data-l="vi" lang="vi">Báo chí viết về chúng tôi</span></p>
+          <ul class="news-list">
+          <li><a class="news-card" href="https://znews.vn/vo-chong-viet-ban-100-200-suat-bun-changay-o-phan-lan-post1699776.html" target="_blank" rel="noopener">
+            <span class="news-outlet">Znews</span>
+            <span class="news-title" lang="vi">Vợ chồng Việt bán 100-200 suất bún chả/ngày ở Phần Lan</span>
+            <span class="news-trans" data-l="en">Vietnamese couple sells 100–200 servings of bún chả a day in Finland</span>
+            <span class="news-meta"><span data-l="en">30 November 2026 · in Vietnamese</span><span data-l="vi" lang="vi">30/11/2026 · tiếng Việt</span></span>
+            <span class="news-go" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="news-card" href="https://www.timeout.com/fi/helsinki/uutiset/helsinki-bun-cha-111826" target="_blank" rel="noopener">
+            <span class="news-outlet">Time Out Helsinki</span>
+            <span class="news-title" lang="fi">Helsinkiin avattiin pop-up, joka tarjoilee vietnamilaista bun chaa</span>
+            <span class="news-trans" data-l="en">A pop-up serving Vietnamese bún chả has opened in Helsinki</span><span class="news-trans" data-l="vi" lang="vi">Một quán pop-up bán bún chả Việt Nam vừa mở ở Helsinki</span>
+            <span class="news-meta"><span data-l="en">Antti Helin · 18 November 2026 · in Finnish</span><span data-l="vi" lang="vi">Antti Helin · 18/11/2026 · tiếng Phần Lan</span></span>
+            <span class="news-go" aria-hidden="true">↗</span>
+          </a></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="elements" id="experience">
-    <div class="wrap">
-      <h2>Four elements. <span>One experience.</span></h2>
-      <ul class="els">
-        <li>
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <path d="M8 26h36a18 14 0 0 1-36 0z"/>
-            <path d="M19 40h14"/>
-            <path d="M30 22 44 8M34 22 47 11"/>
-            <path d="M17 19c-2-3 2-4 0-8M23 19c-2-3 2-4 0-8"/>
-          </svg>
-          <h3 lang="vi">Bún chả</h3>
-          <p>One signature dish, grilled over charcoal and perfected with exceptional ingredients and refined techniques.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <path d="M6 42h40"/>
-            <rect x="12" y="32" width="28" height="8" rx="4"/>
-            <rect x="13" y="23" width="26" height="8" rx="4"/>
-            <rect x="14" y="14" width="24" height="8" rx="4"/>
-            <path d="M22 14c0-4 8-4 8 0"/>
-            <circle cx="26" cy="8" r="1.6"/>
-          </svg>
-          <h3>Signature soufflé dessert</h3>
-          <p>Delicate, cloud-like pancakes with seasonal flavours and house-made ice cream.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <path d="M9 10h30L24 28z"/>
-            <path d="M24 28v15M16 44h16"/>
-            <path d="M14 15h20"/>
-            <circle cx="40" cy="9" r="5"/>
-            <path d="M40 4v10"/>
-          </svg>
-          <h3>0% Free spirit</h3>
-          <p>Creative, sophisticated alcohol-free cocktails. Full flavour, zero alcohol.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <circle cx="26" cy="26" r="9"/>
-            <path d="M26 5v7M26 40v7M5 26h7M40 26h7M11 11l5 5M36 36l5 5M41 11l-5 5M16 36l-5 5"/>
-          </svg>
-          <h3>Finnish light art</h3>
-          <p>An immersive artistic atmosphere created in collaboration with Janne Parviainen, where light, colour and sound become part of the dining experience.</p>
-        </li>
-      </ul>
     </div>
   </section>
 
