@@ -679,6 +679,10 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
   .carte-fd .carte-col { display: contents; }
   .carte-fd .course-dessert { order: 2; }
 }
+
+/* ---------- gift card ---------- */
+.gift { padding-top: clamp(32px, 5vw, 56px); }
+.gift-lead { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
 </style>
 </head>
 <body>
@@ -1210,6 +1214,19 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
     </div>
   </section>
 
+  <section class="book gift" id="gift-card">
+    <div class="wrap">
+      <h2>Gift card</h2>
+      <p class="gift-lead">Give someone a meal at <span lang="vi">Bún Chả with Sáng</span>.</p>
+      <div class="book-frame">
+        <iframe src="https://pos.sciometa.com/embed/gift-card/org/shin-finland-oy?lang=auto"
+        style="width:100%;border:0" height="820"
+        title="Gift card" allow="payment"></iframe>
+      </div>
+      <p class="book-note">Gift card form not showing? <a href="https://pos.sciometa.com/embed/gift-card/org/shin-finland-oy?lang=auto" target="_blank" rel="noopener">Open it here</a>.</p>
+    </div>
+  </section>
+
   <section class="visit" id="visit">
     <div class="wrap">
       <div class="door">
@@ -1253,6 +1270,9 @@ h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.55; }
           
           <div class="btns">
             <a class="btn btn-solid" href="#book">Book a table
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+            </a>
+            <a class="btn" href="#gift-card">Gift card
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
             </a>
             <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hermannin%20Rantatie%2025A%2C%20Helsinki" target="_blank" rel="noopener">Get directions
